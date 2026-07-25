@@ -1,0 +1,63 @@
+{
+  "name": "@insanitier/pi-subagents-worktrees-fork",
+  "version": "0.2.4",
+  "description": "Fork of @gotgenes/pi-subagents-worktrees — git worktree isolation for pi-subagents-fork.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "pi-coding-agent",
+    "coding-agent",
+    "subagents",
+    "worktree",
+    "git",
+    "isolation"
+  ],
+  "author": {
+    "name": "Chris Lasher"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Insanitier/pi-subagents-worktrees-fork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Insanitier/pi-subagents-worktrees-fork/issues"
+  },
+  "homepage": "https://github.com/Insanitier/pi-subagents-worktrees-fork#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "imports": {
+    "#src/*": "./src/*",
+    "#test/*": "./test/*"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.75.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "*",
+    "@earendil-works/pi-coding-agent": "0.79.1",
+    "@types/node": "*",
+    "typescript": "*",
+    "vitest": "*"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "lint": "biome check . && eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  }
+}
